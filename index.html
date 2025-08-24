@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Realtime Weather</title>
 
-  <!-- Icons -->
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
 
@@ -24,38 +25,32 @@
 
     <!-- Main -->
     <main class="main">
+      <!-- Header Section -->
       <header class="header">
         <h1>Realtime Weather</h1>
-
         <div class="controls">
           <div class="input-wrap">
             <i class="fas fa-search"></i>
-            <input type="text" id="city_input" placeholder="Search city (e.g., Kolkata)" />
+            <input id="city_input" placeholder="Search city (e.g., Kolkata)" autocomplete="off"/>
           </div>
-
-          <button id="searchBtn" class="pill-btn">
-            <i class="fas fa-magnifying-glass"></i>
-            <span>Search</span>
-          </button>
-
-          <button id="locationBtn" class="pill-btn accent">
-            <i class="bx bx-target-lock"></i>
-            <span>Use Location</span>
-          </button>
-
-          <div class="unit-toggle" id="unitToggle" title="Toggle °C/°F">
-            <span class="unit metric active">°C</span>
+          <button id="searchBtn" class="pill-btn"><i class="fas fa-magnifying-glass"></i> Search</button>
+          <button id="locationBtn" class="pill-btn accent"><i class="bx bx-target-lock"></i> Use Location</button>
+          
+          <!-- Unit Toggle -->
+          <div class="unit-toggle" id="unitToggle">
+            <span class="unit metric active" data-unit="metric">°C</span>
             <span class="divider">|</span>
-            <span class="unit imperial">°F</span>
+            <span class="unit imperial" data-unit="imperial">°F</span>
           </div>
         </div>
       </header>
 
-      <!-- Alerts / errors -->
+      <!-- Alert Messages -->
       <div id="alert" class="alert" hidden></div>
 
       <!-- Current weather -->
       <section class="grid two-col">
+        <!-- Left side: Current Weather -->
         <div class="card current">
           <div class="current-left">
             <div class="place-row">
@@ -63,48 +58,49 @@
               <span id="country">—</span>
             </div>
             <div class="temp-row">
-              <img id="currentIcon" alt="" />
+              <img id="currentIcon" alt="Weather Icon"/>
               <div>
-                <div id="currentTemp" class="big-temp">--°</div>
-                <div id="currentDesc" class="muted">—</div>
+                <span id="currentTemp">—</span>
+                <span id="currentDesc">—</span>
               </div>
             </div>
-
             <div class="chips">
-              <span><i class="fa-solid fa-temperature-half"></i> Feels like <b id="feelsLike">—</b></span>
-              <span><i class="fa-solid fa-droplet"></i> Humidity <b id="humidity">—</b></span>
-              <span><i class="fa-solid fa-wind"></i> Wind <b id="wind">—</b></span>
+              <span id="feelsLike">Feels Like: —</span>
+              <span id="humidity">Humidity: —</span>
+              <span id="wind">Wind: —</span>
             </div>
           </div>
 
+          <!-- Right side: More details -->
           <div class="current-right">
             <div class="mini-grid">
-              <div class="mini-card"><span class="label">Pressure</span><b id="pressure">—</b></div>
-              <div class="mini-card"><span class="label">Visibility</span><b id="visibility">—</b></div>
-              <div class="mini-card"><span class="label">Sunrise</span><b id="sunrise">—</b></div>
-              <div class="mini-card"><span class="label">Sunset</span><b id="sunset">—</b></div>
-              <div class="mini-card"><span class="label">Clouds</span><b id="clouds">—</b></div>
-              <div class="mini-card"><span class="label">AQI</span><b id="aqi">—</b></div>
+              <div class="mini-card"><span>Pressure</span><b id="pressure">—</b></div>
+              <div class="mini-card"><span>Visibility</span><b id="visibility">—</b></div>
+              <div class="mini-card"><span>Sunrise</span><b id="sunrise">—</b></div>
+              <div class="mini-card"><span>Sunset</span><b id="sunset">—</b></div>
+              <div class="mini-card"><span>Clouds</span><b id="clouds">—</b></div>
+              <div class="mini-card"><span>AQI</span><b id="aqi">—</b></div>
             </div>
           </div>
         </div>
 
-        <!-- Hourly (next ~24h) -->
+        <!-- Hourly forecast -->
         <div class="card">
-          <div class="card-title">Next 24 hours</div>
+          <div class="card-title">Next 24 Hours</div>
           <div id="hourly" class="hourly-strip skeleton"></div>
         </div>
       </section>
 
-      <!-- 5-day forecast -->
+      <!-- Daily Forecast -->
       <section class="card">
         <div class="card-title">5-Day Forecast</div>
         <div id="daily" class="daily-grid skeleton"></div>
       </section>
 
+      <!-- Footer -->
       <footer class="footer">
         <span>Data: OpenWeather</span>
-        <span id="updatedAt"></span>
+        <span id="updatedAt">Last updated: —</span>
       </footer>
     </main>
   </div>

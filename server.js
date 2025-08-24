@@ -1,40 +1,65 @@
-import express from 'express';
-import cors from 'cors';
-import fetch from 'node-fetch';
-import dotenv from 'dotenv';
+import express from "express";
+import fetch from "node-fetch";
+import dotenv from "dotenv";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const WEATHER_API_KEY = process.env.WEATHER_API_KEY;
+const API_KEY = process.env.WEATHER_API_KEY;
 
-app.use(cors());
-app.use(express.json());
+app.use(express.static("public"));
 
-// Example endpoint: /weather?city=London
-app.get('/weather', async (req, res) => {
-  const city = req.query.city;
-  if (!city) {
-    return res.status(400).json({ error: 'City parameter is required' });
+// --------- Weather by city ---------
+app.get("/api/weather", async (req, res) => {
+  const { city, lat, lon, units } = req.query;
+  let url;
+
+  if (city) {
+    url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=${units}`;
+  } else if (lat && lon) {
+    url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=${units}`;
+  } else {
+    return res.status(400).json({ error: "City or coordinates required" });
   }
 
   try {
-    const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${WEATHER_API_KEY}&units=metric`
-    );
-    if (!response.ok) {
-      return res.status(response.status).json({ error: 'Failed to fetch weather data' });
-    }
+    const response = await fetch(url);
     const data = await response.json();
     res.json(data);
-  } catch (error) {
-    res.status(500).json({ error: 'Server error' });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch weather data" });
+  }
+});
+
+// --------- Forecast ---------
+app.get("/api/forecast", async (req, res) => {
+  const { lat, lon, units } = req.query;
+  const url = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=${units}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch forecast data" });
+  }
+});
+
+// --------- Air Quality ---------
+app.get("/api/aqi", async (req, res) => {
+  const { lat, lon } = req.query;
+  const url = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch AQI data" });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`✅ Server running at http://localhost:${PORT}`);
 });
-
-git init
